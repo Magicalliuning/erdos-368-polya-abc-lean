@@ -1,2 +1,4 @@
-import Erdos368Polya.Upstream
-import Erdos368Polya.Polya
+module
+
+public import Erdos368Polya.Upstream
+public import Erdos368Polya.Polya

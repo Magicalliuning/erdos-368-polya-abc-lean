@@ -1,19 +1,24 @@
-name = "erdos-368-polya-abc-lean"
+name = "erdos_368_polya_abc_lean"
 version = "0.1.0"
-defaultTargets = ["Erdos368Polya", "Audit"]
-allowNonModules = true
+defaultTargets = ["Erdos368Polya", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
+pp.unicode.fun = true
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
+git = "https://github.com/leanprover-community/mathlib4"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "Erdos368Polya"
 
 [[lean_lib]]
-name = "Audit"
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

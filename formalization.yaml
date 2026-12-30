@@ -1,35 +1,96 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
   name: "Erdős Problem 368 (Pólya's Theorem) via the abc Conjecture"
   description: >-
-    Lean 4 (v4.35.0, Mathlib 56a00585) formalization of Erdos368.erdos_368.variants.tendsto
-    (Pólya 1918: the largest prime factor of n(n+1) tends to infinity) from verbatim
-    Statements.abc (lsernau/abc-lean@6b1a33c1, verified at https://math.mit.edu/~drew/abc-lean/).
-  license: Apache-2.0
-authors:
-  - name: "Magicalliuning"
-    github: "Magicalliuning"
+    Self-contained pure-Mathlib Lean 4 formalization of Pólya's (1918) theorem that the largest
+    prime factor of n(n+1) tends to infinity as n → ∞ (Erdos368.erdos_368.variants.tendsto in
+    google-deepmind/formal-conjectures), deduced with explicit effective thresholds from
+    Statements.abc (lsernau/abc-lean) taken as an explicit Prop hypothesis.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
 classification:
   arxiv:
-    - math.NT
+    - "math.NT"
   msc2020:
     - "11A51"
     - "11D75"
+
 sources:
   - title: "Zur arithmetischen Untersuchung der Polynome"
     authors:
-      - name: "Georg Pólya"
-    identifier: "Math. Z. 1 (1918), 143-148"
-    location: "Erdős Problem 368 (erdos_368.variants.tendsto)"
-    relationship: independently-proves
+      - "Georg Pólya"
+    id: "https://doi.org/10.1007/BF01212906"
+    type: "paper"
+    location: "Math. Z. 1 (1918), 143-148"
+    relationship: "independently-proves"
+    note: >-
+      Proves lim_{n→∞} P⁺(n(n+1)) = ∞ via the abc conjecture (with ε = 1 on (1, n, n+1)),
+      matching Erdos368.erdos_368.variants.tendsto in formal-conjectures.
+
 related_formalizations:
-  - name: "lsernau/abc-lean (Statements.abc)"
-    url: "https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/Statements.lean"
-    relationship: builds-on
-  - name: "google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/368.lean)"
-    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/368.lean"
-    relationship: formalizes
+  - id: "https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/Statements.lean"
+    relationship: "builds-on"
+    note: "AbcStatement is definitionally identical to Statements.abc in lsernau/abc-lean."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/13124"
+    relationship: "adapts"
+    note: "Formal Conjectures PR #13124 targeting FormalConjectures/ErdosProblems/368.lean."
+
+status:
+  scope: >-
+    Proves Tendsto (fun n => (n * (n + 1)).maxPrimeFac) atTop atTop conditionally on
+    Erdos368Polya.AbcStatement with zero sorry and zero custom axioms. Does not prove the
+    abc conjecture or the quantitative (log log n)^2 lower bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Erdos368Polya.erdos_368_variants_tendsto"
+      file: "Erdos368Polya/Polya.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - ai-assisted
-  notes: "Lean 4.35.0 formalization verified with -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true and #guard_msgs axiom audit."
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified with Lean 4.35.0, lake comparator, NanoDa, and con-ron."
+  notes: "Human-directed specification and audit with AI-assisted Lean proof construction."
+
+fidelity:
+  divergences: >-
+    Proves Pólya's theorem conditionally on the explicit abc hypothesis AbcStatement rather than
+    via Thue-Siegel-Roth or Baker's linear forms in logarithms.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified locally with scripts/check-lean-sources.py, formalization.yaml v0.4 JSON schema,
+    lake env printenv, Lean 4.35.0 (-DwarningAsError=true -DautoImplicit=false), and lake comparator
+    with NanoDa and con-ron external kernels.
+
+alignment:
+  namespace: "Erdos368Polya"
+  statements:
+    - source: "Pólya (1918) / Erdős Problem 368 (erdos_368.variants.tendsto)"
+      lean: "Erdos368Polya.erdos_368_variants_tendsto"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to Erdos368.erdos_368.variants.tendsto under explicit AbcStatement."
+
+acknowledgements: >-
+  Built on Mathlib4; AbcStatement aligned with lsernau/abc-lean.

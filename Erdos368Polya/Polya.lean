@@ -1,7 +1,9 @@
-import Erdos368Polya.Upstream
-import Mathlib.Data.Nat.MaxPrimeFac
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Order.Filter.AtTopBot.Basic
+module
+
+public import Erdos368Polya.Upstream
+public import Mathlib.Data.Nat.MaxPrimeFac
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-!
 # Pólya's Theorem (`Erdos368.erdos_368.variants.tendsto`) via `abc`
@@ -11,6 +13,9 @@ Proves the exact statement of `Erdos368.erdos_368.variants.tendsto` from
 for `F n := (n * (n + 1)).maxPrimeFac`, `Tendsto F atTop atTop`,
 directly from `AbcStatement` (`lsernau/abc-lean@6b1a33c1`, `Statements.abc`).
 -/
+
+
+@[expose] public section
 
 namespace Erdos368Polya
 
@@ -88,3 +93,4 @@ theorem erdos_368_variants_tendsto (hAbc : AbcStatement) :
   linarith
 
 end Erdos368Polya
+end
