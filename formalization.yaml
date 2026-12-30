@@ -1,0 +1,35 @@
+version: 1
+project:
+  name: "Erdős Problem 368 (Pólya's Theorem) via the abc Conjecture"
+  description: >-
+    Lean 4 (v4.35.0, Mathlib 56a00585) formalization of Erdos368.erdos_368.variants.tendsto
+    (Pólya 1918: the largest prime factor of n(n+1) tends to infinity) from verbatim
+    Statements.abc (lsernau/abc-lean@6b1a33c1, verified at https://math.mit.edu/~drew/abc-lean/).
+  license: Apache-2.0
+authors:
+  - name: "Magicalliuning"
+    github: "Magicalliuning"
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11A51"
+    - "11D75"
+sources:
+  - title: "Zur arithmetischen Untersuchung der Polynome"
+    authors:
+      - name: "Georg Pólya"
+    identifier: "Math. Z. 1 (1918), 143-148"
+    location: "Erdős Problem 368 (erdos_368.variants.tendsto)"
+    relationship: independently-proves
+related_formalizations:
+  - name: "lsernau/abc-lean (Statements.abc)"
+    url: "https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/Statements.lean"
+    relationship: builds-on
+  - name: "google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/368.lean)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/368.lean"
+    relationship: formalizes
+automation:
+  methods:
+    - ai-assisted
+  notes: "Lean 4.35.0 formalization verified with -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true and #guard_msgs axiom audit."

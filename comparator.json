@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos368Polya.Upstream",
+  "solution_module": "Erdos368Polya",
+  "theorem_names": [
+    "Erdos368Polya.erdos_368_variants_tendsto"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

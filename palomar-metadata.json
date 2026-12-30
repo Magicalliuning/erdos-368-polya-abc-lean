@@ -1,0 +1,38 @@
+{
+  "schema_version": 3,
+  "title": "Erdős Problem 368 (Pólya's Theorem) via the abc Conjecture",
+  "repository": "Magicalliuning/erdos-368-polya-abc-lean",
+  "license": "Apache-2.0",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "upstream_dependencies": [
+    {
+      "name": "lsernau/abc-lean (Statements.abc)",
+      "repository": "lsernau/abc-lean",
+      "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+      "declarations": [
+        "Statements.abc"
+      ],
+      "independent_verification": "https://math.mit.edu/~drew/abc-lean/"
+    }
+  ],
+  "target": {
+    "source": "google-deepmind/formal-conjectures :: FormalConjectures/ErdosProblems/368.lean",
+    "declarations": [
+      "Erdos368.erdos_368.variants.tendsto"
+    ],
+    "msc": ["11A51", "11D75"]
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_tokens_checked": {
+    "sorry": 0,
+    "admit": 0,
+    "native_decide": 0,
+    "custom_axioms": 0
+  },
+  "notes": "Verbatim Lean 4.35.0 proof of Erdos368.erdos_368.variants.tendsto (Pólya 1918) from Statements.abc (lsernau/abc-lean@6b1a33c1) against Mathlib only."
+}
